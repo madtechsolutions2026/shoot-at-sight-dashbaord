@@ -51,7 +51,7 @@ const navSections = [
 
 export default function Sidebar({ activeTab, onSelectTab }) {
   return (
-    <aside className="w-[216px] min-w-[216px] h-screen bg-surface border-r border-border-luxury flex flex-col justify-between select-none fixed left-0 top-0 z-30 overflow-y-auto">
+    <aside className="w-[216px] min-w-[216px] h-screen bg-surface border-r border-border-luxury flex flex-col justify-between select-none fixed left-0 top-0 z-30 overflow-y-auto print:hidden">
       <div>
         {/* Brand Header */}
         <div className="pt-5 pb-3 px-4 text-center border-b border-border-luxury/60">

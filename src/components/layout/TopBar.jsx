@@ -4,7 +4,7 @@ import { studioOwner } from '../../data/mockData';
 
 export default function TopBar({ activeTitle, onQuickAdd }) {
   return (
-    <header className="h-[76px] bg-surface border-b border-border-luxury px-8 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-[76px] bg-surface border-b border-border-luxury px-8 flex items-center justify-between sticky top-0 z-20 print:hidden">
       {/* Left: Breadcrumbs */}
       <div className="flex items-center space-x-2 text-[13px]">
         <span className="text-warm-grey">Workspace</span>
