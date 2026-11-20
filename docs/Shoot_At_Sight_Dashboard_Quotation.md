@@ -86,43 +86,41 @@ A dedicated, luxury **Shoot @ Sight Business Management Suite (Studio OS)**. Thi
 ## 3. Technology Stack & Architecture
 
 * **Frontend Architecture:** React 19, Vite, Tailwind CSS (Custom Shoot @ Sight luxury palette).
-* **Backend API:** Node.js / Express REST API with secure JWT authentication.
+* **Backend API:** Node.js / Express REST API with secure authentication.
 * **Database:** MongoDB Atlas / PostgreSQL (Secure cloud database with automated backups).
 * **Document Engine:** CSS Paged Media print architecture for crisp, vector A4 document generation.
 * **Security:** Role-based access control (Admin / Owner vs. Studio Crew), SSL/TLS encryption.
 
 ---
 
-## 4. Phased Implementation & Investment
-
-We offer a structured **3-Phase Milestone Implementation** to ensure complete alignment, rigorous quality assurance, and zero business disruption:
+## 4. Phased Implementation & Commercial Investment
 
 | Milestone / Phase | Scope & Key Deliverables | Estimated Timeline | Investment (INR) |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Design System & Interactive Frontend Suite** | Complete interactive UI suite for all 13 modules, luxury Shoot @ Sight styling, responsive desktop layout, client directory, live quotation generator, and print-ready PDF engine. *(Delivered & Demo Ready)* | Completed | **₹75,000** |
-| **Phase 2: Database, API & Core Business Logic** | Centralized database setup, secure authentication, full CRUD operations for Clients, Quotations, Invoices, Ceremonies, Crew allocations, and GST accounting calculations. | 3 – 4 Weeks | **₹1,10,000** |
-| **Phase 3: Automation, Integrations & Production Launch** | WhatsApp direct communication triggers, automated backup workflows, cloud deployment (AWS / DigitalOcean / Vercel), SSL configuration, staff training, and UAT sign-off. | 2 Weeks | **₹65,000** |
-| **TOTAL TURNKEY INVESTMENT** | **Full Custom Studio OS (Frontend + Backend + Cloud Setup)** | **5 – 6 Weeks** | **₹2,50,000** *(Excl. GST)* |
+| **Phase 1: Design System & Interactive Frontend Suite** | Complete interactive UI suite for all 13 modules, luxury Shoot @ Sight styling, responsive desktop layout, client directory, live quotation generator, and print-ready PDF engine. *(Delivered & Demo Ready)* | Completed | **₹15,000** |
+| **Phase 2: Database, API & Core Business Logic** | Centralized database setup, secure authentication, full CRUD operations for Clients, Quotations, Invoices, Ceremonies, Crew allocations, and GST accounting calculations. | 2 – 3 Weeks | **₹15,000** |
+| **Phase 3: Automation, Integrations & Production Launch** | WhatsApp direct communication triggers, automated backup workflows, cloud deployment (AWS / DigitalOcean / Vercel), SSL configuration, staff training, and UAT sign-off. | 1 – 2 Weeks | **₹10,000** |
+| **TOTAL TURNKEY INVESTMENT** | **Full Custom Studio OS (Frontend + Backend + Cloud Setup)** | **3 – 4 Weeks** | **₹40,000** *(All-inclusive)* |
 
 ---
 
 ## 5. Commercial Payment Schedule
 
-Payments are linked directly to agreed delivery milestones:
+Payments are structured into clear, milestones:
 
-* **30% Advance Retainer (₹75,000):** Upon signing of agreement and sign-off on Phase 1 frontend suite.
-* **45% Milestone Payment (₹1,12,500):** Upon completion and staging of Phase 2 (Backend database, live saving of clients, quotation history, and invoicing logic).
-* **25% Final Settlement (₹62,500):** Upon successful production deployment, data migration, staff handover, and final acceptance.
+* **40% Booking Advance (₹16,000):** Upon agreement sign-off and approval of Phase 1 frontend suite to initiate backend sprints.
+* **40% Milestone Payment (₹16,000):** Upon completion and staging of Phase 2 (Backend database, live saving of clients, quotation history, and invoicing logic).
+* **20% Final Handover (₹8,000):** Upon successful production cloud deployment, staff onboarding, and final acceptance.
 
 ---
 
 ## 6. Warranty & Ongoing Support
 
-* **90 Days Complimentary Warranty:** Full technical support, bug resolution, and operational monitoring post-launch included at no extra cost.
+* **60 Days Complimentary Warranty:** Full technical support, bug resolution, and operational monitoring post-launch included at no extra cost.
 * **Optional Annual Maintenance Contract (AMC):**
-  * **Option A: Monthly Retainer:** ₹8,500 / month
-  * **Option B: Annual Agreement:** ₹90,000 / year (save 12%)
-  * *Includes:* Cloud hosting monitoring, database backups, minor UI enhancements, security updates, and priority developer support.
+  * **Option A: Monthly Retainer:** ₹2,500 / month
+  * **Option B: Annual Agreement:** ₹24,000 / year (save 20%)
+  * *Includes:* Cloud hosting monitoring, database backups, minor UI tweaks, and priority support.
 
 ---
 
@@ -132,7 +130,7 @@ To proceed with this engagement:
 
 1. Review and approve the milestone structure and terms outlined above.
 2. Sign and return a digital copy of this document.
-3. Upon receipt of the initial retainer, development credentials and Phase 2 backend sprint will commence immediately.
+3. Upon receipt of the initial advance, development credentials and Phase 2 backend sprint will commence immediately.
 
 ---
 
