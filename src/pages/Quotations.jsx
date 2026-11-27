@@ -1,158 +1,48 @@
 import React, { useState } from 'react';
-import { 
-  Download, 
-  Plus, 
-  FileText, 
-  Share2, 
-  Printer, 
-  MessageCircle, 
-  Calendar, 
-  MapPin, 
-  Users, 
-  Check, 
-  Trash2, 
-  Eye, 
-  Edit3, 
+import {
+  Plus,
+  Printer,
+  MessageCircle,
+  Eye,
+  Edit3,
   Sparkles,
   Phone,
   Mail,
   Camera,
   Film,
-  Video,
   Award,
   ShieldCheck,
-  Clock,
-  HardDrive
+  HardDrive,
 } from 'lucide-react';
-
-const defaultProposalData = {
-  id: "QT-2026-SK",
-  couple: "Suhana & Kamal",
-  partnerA: "Suhana",
-  partnerB: "Kamal",
-  tagline: "A shared story, before it becomes a lifetime…",
-  location: "Vijayawada, Andhra Pradesh",
-  eventDates: "11th December 2026 & March 2027",
-  totalPackage: 333000,
-  events: [
-    {
-      act: "ACT I",
-      name: "The Engagement Celebration",
-      date: "11th December 2026",
-      venue: "Vijayawada",
-      candidPhotographer: 1,
-      cinematography: 1,
-      traditionalVideographer: 1,
-      traditionalPhotographer: 1,
-      notes: "Full ceremony coverage & sunset twilight couple portraits"
-    },
-    {
-      act: "ACT II",
-      name: "Haldi at Bride's House",
-      date: "March 2027",
-      venue: "Bride's Residence",
-      candidPhotographer: 1,
-      cinematography: 1,
-      traditionalVideographer: 0,
-      traditionalPhotographer: 0,
-      notes: "Intimate family rituals, vibrant floral moments & candid portraits"
-    },
-    {
-      act: "ACT III",
-      name: "Haldi at Groom's House",
-      date: "March 2027",
-      venue: "Groom's Residence",
-      candidPhotographer: 1,
-      cinematography: 1,
-      traditionalVideographer: 0,
-      traditionalPhotographer: 0,
-      notes: "Candid morning celebrations & groom preparation storytelling"
-    },
-    {
-      act: "ACT IV",
-      name: "The Grand Reception",
-      date: "March 2027",
-      venue: "Grand Convention Center, Vijayawada",
-      candidPhotographer: 1,
-      cinematography: 1,
-      traditionalVideographer: 1,
-      traditionalPhotographer: 1,
-      notes: "Stage coverage, guest greetings, couple grand entry & LED wall feed"
-    },
-    {
-      act: "ACT V",
-      name: "The Wedding (Muhurtham)",
-      date: "March 2027",
-      venue: "Royal Kalyana Mandapam, Vijayawada",
-      candidPhotographer: 1,
-      cinematography: 1,
-      traditionalVideographer: 1,
-      traditionalPhotographer: 1,
-      notes: "Traditional rituals, mangalsutra ceremony, drone aerials & family portraits"
-    }
-  ],
-  teamCount: [
-    { role: "Lead Candid Photographer", count: 1, desc: "Editorial couple & emotional moments" },
-    { role: "Director of Cinematography", count: 1, desc: "4K cinematic film & gimbal motion" },
-    { role: "Traditional Photographer", count: 1, desc: "Stage coverage & family group archives" },
-    { role: "Traditional Videographer", count: 1, desc: "Complete event documentation" },
-    { role: "Production Assistant", count: 1, desc: "Lighting setups & backup storage sync" },
-    { role: "Show Director", count: 1, desc: "On-ground ceremony coordination" }
-  ],
-  deliverables: [
-    {
-      title: "Immediate Sneak-Peek Gallery",
-      time: "5–6 Working Days",
-      desc: "Best 150 high-res color-corrected editorial images, ready to share with family & social media."
-    },
-    {
-      title: "Master High-Resolution Image Archive",
-      time: "40–60 Working Days",
-      desc: "Complete curated set of 800–1,200 color-graded photos in full print resolution."
-    },
-    {
-      title: "Cinematic Highlight Movie",
-      time: "60–70 Working Days",
-      desc: "A stylized 2–6 minute 4K cinematic film capturing the raw emotion, laughter, and essence."
-    },
-    {
-      title: "Feature-Length Documentary Film",
-      time: "Within 100 Working Days",
-      desc: "Exclusive 30–45 minute cinematic narrative including sacred vows, speeches, and ceremonies."
-    },
-    {
-      title: "Bespoke Handcrafted Wedding Album",
-      time: "Included in Package",
-      desc: "1 standardized luxury flush-mount album with lay-flat archival paper and custom cover."
-    },
-    {
-      title: "Drone Aerial Cinematography",
-      time: "All Major Events",
-      desc: "Stunning 4K bird's-eye footage of grand venues, entries, and baraat processions."
-    },
-    {
-      title: "Complimentary Cinematic Reels",
-      time: "Each Event",
-      desc: "Creative vertical 9:16 reels optimized for Instagram & WhatsApp sharing."
-    },
-    {
-      title: "LED Wall Feed Provision",
-      time: "Live Coverage",
-      desc: "Seamless live camera switching provision for stage backdrop screens."
-    }
-  ],
-  ssdRequirement: "Client to provide a 2/4 TB High-Speed SSD to the team during wedding coverage for raw archive backup.",
-  studioContacts: {
-    phones: "9900233338 / 9148371084",
-    email: "shootatsightwedding@gmail.com",
-    address: "Bengaluru, Karnataka, India",
-    website: "shootatsightweddings.com"
-  }
-};
+import { useStudio } from '../context/StudioContext';
+import Modal from '../components/ui/Modal';
 
 export default function Quotations() {
-  const [proposal, setProposal] = useState(defaultProposalData);
+  const { proposals, activeProposalId, setActiveProposalId, updateActiveProposal, createProposal, showToast } = useStudio();
   const [activeView, setActiveView] = useState('preview'); // 'preview' or 'edit'
+  const [showNewModal, setShowNewModal] = useState(false);
+  const [newForm, setNewForm] = useState({
+    couple: '',
+    location: 'Bengaluru, Karnataka',
+    eventDates: 'Feb 2027',
+    totalPackage: 350000,
+    tagline: 'Every detail, remembered in timeless frames…',
+  });
+
+  const baseProposal = proposals.find((p) => p.id === activeProposalId) || proposals[0];
+  const proposal = {
+    ...baseProposal,
+    studioContacts: baseProposal.studioContacts || {
+      phones: '9900233338 / 9148371084',
+      email: 'shootatsightwedding@gmail.com',
+      address: 'Bengaluru, Karnataka, India',
+      website: 'shootatsightweddings.com',
+    },
+  };
+
+  const setProposal = (updated) => {
+    updateActiveProposal(updated);
+  };
 
   const advanceAmount = Math.round(proposal.totalPackage * 0.3);
   const eventDayAmount = Math.round(proposal.totalPackage * 0.6);
@@ -163,8 +53,22 @@ export default function Quotations() {
   };
 
   const handleShareWhatsApp = () => {
-    const text = `✨ *SHOOT @ SIGHT WEDDINGS — OFFICIAL PROPOSAL* ✨\n\nDear *${proposal.couple}*,\n\nWe are delighted to present your bespoke wedding photography & cinematography proposal for *${proposal.location}*.\n\n💍 *Total Investment*: ${formatINR(proposal.totalPackage)}\n\n📅 *Payment Architecture*:\n• *30% Booking Retainer*: ${formatINR(advanceAmount)}\n• *60% On Event Day*: ${formatINR(eventDayAmount)}\n• *10% Final Asset Handover*: ${formatINR(finalAmount)}\n\n✨ *Events Covered*: 5 Ceremonies (${proposal.eventDates})\n🎥 *Deliverables*: 150 Previews (5-6 Days), Full Master Gallery, 4K Teaser Film, 30-45 Min Feature Film, 1 Luxury Album & Drone Coverage.\n\n"A shared story, before it becomes a lifetime…"\n\nWarm Regards,\n*Pavithra · Creative Director*\nShoot @ Sight Weddings\n📞 9900233338 / 9148371084\n🌐 shootatsightweddings.com`;
+    const text = `✨ *SHOOT @ SIGHT WEDDINGS — OFFICIAL PROPOSAL* ✨\n\nDear *${proposal.couple}*,\n\nWe are delighted to present your bespoke wedding photography & cinematography proposal for *${proposal.location}*.\n\n💍 *Total Investment*: ${formatINR(proposal.totalPackage)}\n\n📅 *Payment Architecture*:\n• *30% Booking Retainer*: ${formatINR(advanceAmount)}\n• *60% On Event Day*: ${formatINR(eventDayAmount)}\n• *10% Final Asset Handover*: ${formatINR(finalAmount)}\n\n✨ *Events Covered*: ${proposal.events.length} Ceremonies (${proposal.eventDates})\n🎥 *Deliverables*: 150 Previews (5-6 Days), Full Master Gallery, 4K Teaser Film, 30-45 Min Feature Film, 1 Luxury Album & Drone Coverage.\n\n"${proposal.tagline}"\n\nWarm Regards,\n*Pavithra · Creative Director*\nShoot @ Sight Weddings\n📞 9900233338 / 9148371084\n🌐 shootatsightweddings.com`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  };
+
+  const handleCreateProposal = (e) => {
+    e.preventDefault();
+    if (!newForm.couple.trim()) return;
+    createProposal(newForm);
+    setShowNewModal(false);
+    setNewForm({
+      couple: '',
+      location: 'Bengaluru, Karnataka',
+      eventDates: 'Feb 2027',
+      totalPackage: 350000,
+      tagline: 'Every detail, remembered in timeless frames…',
+    });
   };
 
   return (
@@ -227,6 +131,33 @@ export default function Quotations() {
             <span>Print / Save PDF</span>
           </button>
         </div>
+      </div>
+
+      {/* Proposal Switcher Bar (Hidden on print) */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-surface border border-border-luxury rounded-lg px-4 py-2.5 shadow-subtle">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-warm-grey mr-1">Saved Proposals:</span>
+          {proposals.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setActiveProposalId(p.id)}
+              className={`px-3 py-1 rounded-md text-[12px] font-medium transition-colors ${
+                p.id === proposal.id
+                  ? 'bg-gold-light text-charcoal border border-gold/50 font-semibold'
+                  : 'bg-ivory text-warm-grey hover:text-charcoal border border-border-luxury'
+              }`}
+            >
+              {p.couple} ({p.id})
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => setShowNewModal(true)}
+          className="flex items-center space-x-1 text-[12px] font-semibold text-gold-dark hover:underline"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>New Proposal</span>
+        </button>
       </div>
 
       {/* 2. Quick Package Stats (Hidden on print) */}
@@ -343,10 +274,13 @@ export default function Quotations() {
 
           <div className="flex justify-end pt-4 border-t border-border-luxury">
             <button
-              onClick={() => setActiveView('preview')}
+              onClick={() => {
+                showToast('Proposal details saved & updated');
+                setActiveView('preview');
+              }}
               className="bg-charcoal hover:bg-black text-white text-[13px] font-medium px-6 py-2.5 rounded-md transition-colors"
             >
-              Update & Open Editorial Preview
+              Save & Open Editorial Preview
             </button>
           </div>
         </div>
@@ -853,6 +787,64 @@ export default function Quotations() {
 
         </div>
       )}
+
+      <Modal
+        isOpen={showNewModal}
+        onClose={() => setShowNewModal(false)}
+        title="Create New Wedding Proposal"
+        subtitle="Generates a 5-page editorial Shoot @ Sight proposal."
+      >
+        <form onSubmit={handleCreateProposal} className="space-y-4">
+          <div>
+            <label className="block text-[11px] font-semibold text-warm-grey uppercase mb-1">Couple Names *</label>
+            <input
+              required
+              type="text"
+              placeholder="e.g. Meghna & Siddharth"
+              value={newForm.couple}
+              onChange={(e) => setNewForm({ ...newForm, couple: e.target.value })}
+              className="w-full bg-ivory border border-border-luxury rounded-lg px-3 py-2 text-[13px] focus:outline-none focus:border-gold"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[11px] font-semibold text-warm-grey uppercase mb-1">Destination</label>
+              <input
+                type="text"
+                value={newForm.location}
+                onChange={(e) => setNewForm({ ...newForm, location: e.target.value })}
+                className="w-full bg-ivory border border-border-luxury rounded-lg px-3 py-2 text-[13px]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-warm-grey uppercase mb-1">Event Dates</label>
+              <input
+                type="text"
+                value={newForm.eventDates}
+                onChange={(e) => setNewForm({ ...newForm, eventDates: e.target.value })}
+                className="w-full bg-ivory border border-border-luxury rounded-lg px-3 py-2 text-[13px]"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-warm-grey uppercase mb-1">Total Package (₹)</label>
+            <input
+              type="number"
+              value={newForm.totalPackage}
+              onChange={(e) => setNewForm({ ...newForm, totalPackage: Number(e.target.value) })}
+              className="w-full bg-ivory border border-border-luxury rounded-lg px-3 py-2 text-[13px]"
+            />
+          </div>
+          <div className="flex justify-end space-x-2 pt-3 border-t border-border-luxury">
+            <button type="button" onClick={() => setShowNewModal(false)} className="px-4 py-2 rounded-md border border-border-luxury text-[13px]">
+              Cancel
+            </button>
+            <button type="submit" className="px-5 py-2 rounded-md bg-gold hover:bg-gold-hover text-white text-[13px] font-medium">
+              Generate Proposal
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }
